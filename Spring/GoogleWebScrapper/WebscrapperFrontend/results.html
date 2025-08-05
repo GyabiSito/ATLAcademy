@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados de búsqueda - AltaVista</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .google-logo {
+      width: 180px;
+      height: 60px;
+      margin: 20px 0 10px 0;
+      display: block;
+    }
+
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      border-radius: 24px;
+      padding-left: 40px;
+      padding-right: 40px;
+      height: 44px;
+      font-size: 1.1rem;
+      box-shadow: none;
+      border: 1px solid #dfe1e5;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 1px 6px rgba(32, 33, 36, .28);
+      border-color: #dfe1e5;
+    }
+
+    .result {
+      margin-bottom: 30px;
+    }
+
+    .result-title {
+      font-size: 1.25rem;
+      color: #1a0dab;
+      text-decoration: none;
+    }
+
+    .result-title:hover {
+      text-decoration: underline;
+    }
+
+    .result-url {
+      color: #006621;
+      font-size: 0.95rem;
+    }
+
+    .result-desc {
+      color: #4d5156;
+      font-size: 1rem;
+    }
+
+    .footer {
+      margin-top: auto;
+      background: #f2f2f2;
+      padding: 15px 0;
+      font-size: 0.95rem;
+      color: #5f6368;
+    }
+
+    .footer a {
+      color: #5f6368;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="d-flex justify-content-between align-items-center p-3 border-bottom">
+    <a href="index.html"><img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+        alt="Google" class="google-logo"></a>
+    <div>
+      <a href="#" class="me-3 text-decoration-none text-dark">Gmail</a>
+      <a href="#" class="me-3 text-decoration-none text-dark">Imágenes</a>
+      <button class="btn btn-light rounded-circle p-2 me-2" style="width:40px;height:40px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+          class="bi bi-grid-3x3-gap-fill" viewBox="0 0 16 16">
+          <path
+            d="M1 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V2zm5-1a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1h-2zM2 7a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H2zm5 0a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H7zm5 0a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-2zM2 13a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H2zm5 0a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H7zm5 0a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-2z" />
+        </svg>
+      </button>
+      <img src="https://lh3.googleusercontent.com/a/default-user=s40-c" alt="Cuenta" class="rounded-circle" width="32"
+        height="32">
+    </div>
+  </header>
+  <main class="container my-4">
+    <form class="search-box mb-4" action="results.html" method="GET">
+      <div class="position-relative">
+        <input type="text" name="q" id="searchInput" class="form-control search-input shadow-sm" autocomplete="off"
+          value="">
+        <span class="position-absolute top-50 start-0 translate-middle-y ps-3" onclick="onClickSearch()"
+          style="color:#9aa0a6;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-search"
+            viewBox="0 0 16 16">
+            <path
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.398a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z" />
+          </svg>
+        </span>
+        <span class="position-absolute top-50 end-0 translate-middle-y pe-3" style="color:#9aa0a6;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-mic"
+            viewBox="0 0 16 16">
+            <path
+              d="M8 12a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3zm5-3a.5.5 0 0 0-1 0 4 4 0 0 1-8 0 .5.5 0 0 0-1 0 5 5 0 0 0 10 0z" />
+          </svg>
+        </span>
+      </div>
+    </form>
+    <div id="results">
+      <!-- Resultados de prueba -->
+      <!--<div class="result">
+        <a href="#" class="result-title">Ejemplo de resultado 1</a>
+        <div class="result-url">www.ejemplo.com/1</div>
+        <div class="result-desc">Este es un resultado de búsqueda de prueba para mostrar cómo se vería un resultado real en AltaVista.</div>
+      </div>
+      <div class="result">
+        <a href="#" class="result-title">Ejemplo de resultado 2</a>
+        <div class="result-url">www.ejemplo.com/2</div>
+        <div class="result-desc">Otro resultado de ejemplo, con una descripción más larga para simular resultados reales de una búsqueda.</div>
+      </div>
+      <div class="result">
+        <a href="#" class="result-title">Ejemplo de resultado 3</a>
+        <div class="result-url">www.ejemplo.com/3</div>
+        <div class="result-desc">Puedes reemplazar estos datos de prueba por los resultados de tu API en el futuro.</div>
+      </div>-->
+    </div>
+    <!-- Controles de paginación -->
+    <div class="d-flex justify-content-center mt-4" id="pagination">
+      <nav aria-label="Navegación de páginas">
+        <ul class="pagination">
+          <li class="page-item" id="prevPage">
+            <a class="page-link" href="#" onclick="changePage(-1)">Anterior</a>
+          </li>
+          <li class="page-item" id="totalPages">
+            <span class="page-link" id="currentPage">Página 1</span>
+          </li>
+          <li class="page-item" id="nextPage">
+            <a class="page-link" href="#" onclick="changePage(1)">Siguiente</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="footer text-center mt-5">
+    <div class="mb-2">Uruguay</div>
+    <div>
+      <a href="#">Sobre AltaVista</a>
+      <a href="#">Publicidad</a>
+      <a href="#">Negocios</a>
+      <a href="#">Cómo funciona la Búsqueda</a>
+      <span class="mx-2">·</span>
+      <a href="#">Privacidad</a>
+      <a href="#">Condiciones</a>
+      <a href="#">Preferencias</a>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mostrar el término de búsqueda en la barra
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q') || '';
+    document.getElementById('searchInput').value = q;
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "descripcion": "Azucar en descuento",
+    "descuento": 50.0,
+    "productoId": 1
+  },
+  {
+    "id": 30,
+    "descripcion": "Descuento x",
+    "descuento": 50.0,
+    "productoId": 7
+  }
+]
